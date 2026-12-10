@@ -1,0 +1,34 @@
+[[mcp_servers]]
+name = "liascript"
+transport = "stdio"
+command = "liamcp"
+args = ["--mcp","--live","--proxy","full","--pdf","-i","journal.md"]
+startup_timeout_sec = 30
+tool_timeout_sec = 3600
+
+[tools.liascript_get_state]
+permission = "always"
+
+[tools.liascript_goto]
+permission = "always"
+
+[tools.liascript_set_agent]
+permission = "always"
+
+[tools.liascript_read_section]
+permission = "always"
+
+[tools.liascript_read_chat]
+permission = "always"
+
+[tools.liascript_chat]
+permission = "always"
+
+[tools.liascript_wait_for_event]
+permission = "always"
+
+[tools.liascript_outline]
+permission = "always"
+
+[tools.liascript_find_teacher]
+permission = "always"

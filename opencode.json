@@ -1,0 +1,18 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "liascript": {
+      "type": "local",
+      "command": [
+        "liamcp",
+        "--mcp",
+        "--live",
+        "--proxy",
+        "full",
+        "--pdf",
+        "-i",
+        "journal.md"
+      ]
+    }
+  }
+}

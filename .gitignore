@@ -1,0 +1,25 @@
+# liamcp init
+node_modules/
+/CLAUDE.md
+/AGENTS.md
+/.windsurfrules
+/.cursor/rules/agent.md
+/.github/copilot-instructions.md
+/specs/
+/.claude/skills/liascript-asciiart/
+/.agents/skills/liascript-asciiart/
+/.claude/skills/liascript-exporter/
+/.agents/skills/liascript-exporter/
+/.claude/skills/liascript-syntax/
+/.agents/skills/liascript-syntax/
+/.claude/skills/liascript-templates/
+/.agents/skills/liascript-templates/
+/.claude/skills/liascript-theming/
+/.agents/skills/liascript-theming/
+/.claude/skills/oersi-metadata/
+/.agents/skills/oersi-metadata/
+/.claude/skills/reference-checker/
+/.agents/skills/reference-checker/
+/.opencode/plugins/liascript.js
+/.cache/
+/.ecp/

@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "liascript": {
+      "command": "liamcp",
+      "args": [
+        "--mcp",
+        "--live",
+        "--proxy",
+        "full",
+        "--pdf",
+        "-i",
+        "journal.md"
+      ]
+    }
+  }
+}

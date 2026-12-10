@@ -1,0 +1,31 @@
+[mcp_servers.liascript]
+command = "liamcp"
+args = ["--mcp","--live","--proxy","full","--pdf","-i","journal.md"]
+tool_timeout_sec = 3600
+
+[mcp_servers.liascript.tools.get_state]
+approval_mode = "approve"
+
+[mcp_servers.liascript.tools.goto]
+approval_mode = "approve"
+
+[mcp_servers.liascript.tools.set_agent]
+approval_mode = "approve"
+
+[mcp_servers.liascript.tools.read_section]
+approval_mode = "approve"
+
+[mcp_servers.liascript.tools.read_chat]
+approval_mode = "approve"
+
+[mcp_servers.liascript.tools.chat]
+approval_mode = "approve"
+
+[mcp_servers.liascript.tools.wait_for_event]
+approval_mode = "approve"
+
+[mcp_servers.liascript.tools.outline]
+approval_mode = "approve"
+
+[mcp_servers.liascript.tools.find_teacher]
+approval_mode = "approve"

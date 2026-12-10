@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "liascript": {
+      "type": "stdio",
+      "command": "liamcp",
+      "args": [
+        "--cwd",
+        "${PLUGIN_ROOT}/../../..",
+        "--mcp",
+        "--live",
+        "--proxy",
+        "full",
+        "--pdf",
+        "-i",
+        "journal.md"
+      ]
+    }
+  }
+}
