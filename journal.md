@@ -888,7 +888,7 @@ Checked templates are listed in the template catalog (`specs/catalog/README.md`)
 * __Time budget:__
   - 10 + 15 + 50 + 15 = 90 minutes; no separate setup or wrap-up: opening the link sits in block 1, the goodbye in block 4.
   - Block 1 (10): welcome, open the link / QR code – 1 · questions to the room (survey) – 2 · LiaScript from inside with the live editor – 3 · gallery: Arduino, Python, chemistry, circuits – 4 (about a minute each).
-  - Block 2 (15): start the installs – 1 · chat vs. agent, with the agent-loop diagram and a short quiz – 4 · skills – 3 · workflows – 3 · MCP – 2 · check: the three tools answer, LiaLMS for the rest – 2 · optional for those waiting: the practice terminal.
+  - Block 2 (15): start the installs – 1 · chat vs. agent with a short quiz, and the growing picture from prompt to agent – 4 · skills – 3 · workflows – 3 · MCP – 2 · check: the three tools answer, LiaLMS for the rest – 2 · optional for those waiting: the practice terminal. (Changed by the material of block 2 on 2026-12-10: the growing picture replaces the agent-loop diagram.)
   - Changed by the planning of block 2 on 2026-12-09: block 2 checks that the tools answer; objective 2 (plan open) moved to block 3.
   - Block 3 (50): new folder, start the agent, the plan opens – 8 · frame and outline through the chat – 10 · first material, with the planted mistake – 12 · design – 8 · a short building block – 8 · buffer – 4.
   - Block 4 (15): publishing demo – 6 · what may be shared openly (rights to figures, what the AI wrote, licences such as ChemLab's) – 3 · outlook – 3 · one-question survey and goodbye – 3.
@@ -1141,13 +1141,13 @@ Note: on landscape screens the third question on "Questions to you" needs a litt
 
 Participants start their installs in the first minute and let them run while André explains what makes an agent different from a chat. One core idea carries the block: a chat answers, an agent acts – it works in your folder with tools and a plan, and you stay in charge. Skills, workflows and MCP are shown as the three things that make the agent useful for teaching – named, not taught in depth. The block serves objective 1 and prepares objective 2: it ends with the tools installed, the course plan opens at the start of block 3.
 
-Stumbling points: split attention – whoever is installing only half listens, so every idea stands on the page to re-read later; failed installs or missing paid plans – at the check, whoever's tools don't answer switches to André's LiaLMS; four new terms (agent, skill, workflow, MCP) – one more than the lesson design allows, so MCP is only named.
+Stumbling points: split attention – whoever is installing only half listens, so every idea stands on the page to re-read later; failed installs or missing paid plans – at the check, whoever's tools don't answer switches to André's LiaLMS; four new terms (agent, skill, workflow, MCP) – one more than the lesson design allows, so MCP is only named; LLM is only named too, in one line on the slide "From prompt to agent".
 
 <!-- data-key="content" -->
 **Content:**
 
 1. Start the installs (1 min): a numbered checklist with copyable commands – Node.js (with npm), the LiaScript tools, one desktop agent (Claude Code or Codex) – as on the providers' pages (read 2026-12-09); one line below it for anyone whose step fails: the LiaLMS.
-2. Chat vs. agent (4 min): a diagram of the agent loop – goal → plan → act with a tool → look at the result → next step, until done, and you approve; then the quiz.
+2. Chat vs. agent (4 min): the core idea and the quiz on "Chat or agent?", then the slide "From prompt to agent" – three pictures, one click each: prompt → LLM → output; the chat, where you are the loop; the agent, which uses tools and observes the result, then reports to you. The same picture grows on the slides on skills (the skill feeds the LLM), workflows (plan, create, test, improve; you review and decide) and MCP (at the tools).
 3. Skills (3 min): a package of know-how the agent loads when a task needs it – example: the LiaScript skills that teach the agent to write a course page.
 4. Workflows (3 min): a repeatable sequence of steps; in the LiaAgent workflow you confirm each result – shown in a diagram (once for the course: frame to agenda; for each block: plan, write, pictures, check and approve; then course check and publishing) with its loops back after a check, plus the four assistants that share the work; the path we walk in the next block.
 5. MCP (2 min): a standard plug that connects an agent to another program – example: it connects the agent to the preview in your browser and its chat. Named, not explained in depth.
@@ -1160,14 +1160,14 @@ Read more: the slides on chat or agent, workflows and MCP end with a link to the
 **Activities:**
 
 1. Start the installs from the checklist (activate · do).
-2. Follow the agent loop in the diagram (show).
+2. Follow the picture from prompt to agent as it grows, one click at a time (show).
 3. Quiz "Chat or agent?" – for four teaching tasks, which tool you need at least: explain a term more simply → chat; suggest three quiz questions → chat; rename 40 images in your course folder and fix the links → agent; turn the slides in your folder into a course page and check that it renders → agent. "At least" gives each task exactly one right answer (check, objective 1).
 4. Watch the skills, the workflow and the MCP connection as André shows them (show).
 5. Check: the three tools answer – or switch to the LiaLMS (check, prepares objective 2).
 6. Optional for those waiting: the practice terminal.
 
 <!-- data-key="building-blocks" -->
-**Building blocks:** diagrams for the agent loop and the workflow (Mermaid) and, optional, the practice terminal (Linux Shell); both already in the course.
+**Building blocks:** diagrams for the growing picture from prompt to agent and for the LiaAgent workflow (Mermaid) and, optional, the practice terminal (Linux Shell); both already in the course.
 
 <!-- data-key="decisions" -->
 **Decisions:**
@@ -1179,6 +1179,7 @@ Read more: the slides on chat or agent, workflows and MCP end with a link to the
 - **2026-12-09:** The slides on chat or agent, workflows and MCP link to Wikipedia; the workflow sentence separates the general meaning from the LiaAgent workflow.
 - **2026-12-09:** The Codex check on "Check – are your tools ready?" is "`codex` starts" instead of the undocumented `codex --version`.
 - **2026-12-09:** material approved
+- **2026-12-10:** A new slide "From prompt to agent" before the skills shows the step from chat to agent as a growing picture in the style of André's sketch (dark, rounded, coloured by role); the skills, workflows and MCP slides each add their piece; the agent-loop diagram on "Chat or agent?" goes, and its minutes go to the new slide; LLM is named in one line.
 
 <!-- data-key="references" -->
 **References:**
@@ -1207,14 +1208,15 @@ Read more: the slides on chat or agent, workflows and MCP end with a link to the
 - The block does what an input block with installs needs: one core idea ("Chat or agent?"), the install checklist with copyable commands, the quiz "Chat or agent?" as the check for objective 1 and the tools check at the end ("Check – are your tools ready?").
 - The install commands match the providers' pages (Claude Code setup, Codex README, read on 2026-12-09); André confirmed the commands of the LiaScript tools.
 - The definitions of AI agent, workflow and MCP match Wikipedia and the MCP documentation; each of these slides links to read more.
-- The page renders without errors; both diagrams and the practice terminal load.
+- The page renders without errors; the diagrams and the practice terminal load.
 - Fixed during the check: the plan entry of block 2 (install checklist, workflow, LiaLMS access) now matches the page, and André's confirmation of the LiaScript tools' commands is recorded.
 
 **Changed after the check:**
 
 - 2026-12-09 · Check – are your tools ready? · the Codex check is now "`codex` starts" instead of the undocumented `codex --version` (André's decision) · re-checked: rendered without errors
+- 2026-12-10 · Chat or agent?, From prompt to agent (new), Skills, Workflows, MCP · a growing picture from prompt to agent in the style of André's sketch: three pictures on the new slide, one click each, then skill, workflow and MCP on their slides; the agent-loop diagram on Chat or agent? removed; LLM named in one line · re-checked: syntax of the changed slides read, rendered without errors, input-block and cognitive-load items gone through (LLM only named, the loop no longer shown twice)
 
-Note: on landscape screens the install checklist and the quiz "Chat or agent?" need a little scrolling; the quiz sits below the diagram.
+Note: on landscape screens the install checklist needs a little scrolling; the quiz "Chat or agent?" now fits in every measured window.
 
 <details>
 <summary>Technical report</summary>
@@ -1232,7 +1234,7 @@ Note: on landscape screens the install checklist and the quiz "Chat or agent?" n
 
 **Type Consistency:**
 - Session Type: input — Required (from `## Didactics` → `__Session Types:__`): one core idea · at most about three new terms · one check (question, quiz or survey) · a steps checklist when participants install alongside
-- ✅ core idea on "Chat or agent?" · ✅ new terms: agent, skill, workflow – MCP is only named, as the rules for writing the material say ("skills and MCP are shown and named, not taught in depth") · ✅ quiz "Chat or agent?" · ✅ install checklist on "From chat to agent – install while we talk"
+- ✅ core idea on "Chat or agent?" · ✅ new terms: agent, skill, workflow – MCP and LLM are only named, as the rules for writing the material say ("skills and MCP are shown and named, not taught in depth") · ✅ quiz "Chat or agent?" · ✅ install checklist on "From chat to agent – install while we talk"
 
 **Persona & Style:**
 - ✅ André as himself, conversational, "you"; the fallback is named for every tool step (LiaLMS, neighbour); terminology "block".
@@ -1247,7 +1249,7 @@ Note: on landscape screens the install checklist and the quiz "Chat or agent?" n
 
 **Method Consistency:**
 - Session Method: cognitive-load — Required (from `data/didactic-methods.md`): no more than ~3–5 new core concepts · complex content broken into worked examples or sub-steps · no redundant restatement across formats
-- ✅ four concepts, MCP only named · ✅ installs as numbered steps, the agent loop as a diagram · ✅ each idea once in text, the diagrams add the structure
+- ✅ four concepts, MCP and LLM only named · ✅ installs as numbered steps, the step from chat to agent as a picture that grows one piece per click and per slide · ✅ each idea once in text, the diagrams add the structure; the old agent-loop diagram was removed so the loop is not shown twice
 
 **Duration (advisory):** estimate 15 min vs. declared 15 min — within 70–150 %. Rule of thumb: the minutes the agenda states for the parts (1 + 4 + 3 + 3 + 2 + 2, the quiz inside the 4 minutes); the about 700 words on the page are read during these parts and not counted again.
 

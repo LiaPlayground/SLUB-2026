@@ -205,17 +205,6 @@ print("median:", statistics.median(grades))
 
 A chat gives you an answer – and then you copy, paste and fix it yourself. An agent takes the next step: it opens your folder, writes the file, looks at the result and tries again, until the goal is reached. Then it's your turn: you read what it changed and say yes, no, or "not like that".
 
-```mermaid @mermaid
-flowchart LR
-  G[Your goal] --> P[Plan the next step]
-  P --> A[Act: use a tool, write a file]
-  A --> L[Look at the result]
-  L -->|not done yet| P
-  L -->|done| Y{You check}
-  Y -->|not like that| P
-  Y -->|yes| D[Done]
-```
-
 **Which tool do you need *at least*?** An agent can do everything a chat can – so pick the chat wherever it is enough.
 
 <!-- data-randomize data-solution-button="1" data-show-partial-solution -->
@@ -230,9 +219,119 @@ A chat only sees what you paste into it, and its answer stays in the chat window
 
 <small>Read more: [AI agent – Wikipedia](https://en.wikipedia.org/wiki/AI_agent) · [Chatbot – Wikipedia](https://en.wikipedia.org/wiki/Chatbot)</small>
 
+### From prompt to agent
+
+An **LLM** (large language model) is the language model behind every chat. Click through: each picture adds one piece.
+
+          {{0-1}}
+************************************************************
+
+**A prompt goes in, an output comes out.**
+
+```mermaid @mermaid
+%%{init: {"theme": "dark"}}%%
+flowchart LR
+  subgraph Frame [" "]
+    P(Prompt) --> L("<b>LLM</b>") --> O(Output)
+  end
+  classDef io fill:#111418,stroke:#64748b,stroke-width:2px,color:#f1f5f9
+  classDef llm fill:#111418,stroke:#94a3b8,stroke-width:2px,color:#ffffff
+  class P,O io
+  class L llm
+  style Frame fill:#000000,stroke:#000000
+```
+
+************************************************************
+
+          {{1-2}}
+************************************************************
+
+**In a chat, you are the loop:** you read the output, copy, fix – and prompt again.
+
+```mermaid @mermaid
+%%{init: {"theme": "dark"}}%%
+flowchart LR
+  subgraph Frame [" "]
+    U("👤 You") --> P(Prompt) --> L("<b>LLM</b>") --> O(Output)
+    O -->|read · copy · fix| U
+  end
+  classDef io fill:#111418,stroke:#64748b,stroke-width:2px,color:#f1f5f9
+  classDef llm fill:#111418,stroke:#94a3b8,stroke-width:2px,color:#ffffff
+  classDef user fill:#0b0b0f,stroke:#64748b,stroke-width:2px,color:#ffffff
+  class P,O io
+  class L llm
+  class U user
+  linkStyle 3 stroke:#f59e0b,stroke-width:2px
+  style Frame fill:#000000,stroke:#000000
+```
+
+************************************************************
+
+          {{2}}
+************************************************************
+
+**An agent closes the loop itself:** it uses tools, observes the result and tries again – then it reports to you.
+
+```mermaid @mermaid
+%%{init: {"theme": "dark"}}%%
+flowchart LR
+  subgraph Frame [" "]
+    subgraph A ["AI agent"]
+      L("<b>LLM</b>") --> T(Tools) --> Ob(Observe) --> L
+    end
+    U("👤 You")
+    U -->|prompt| L
+    L -->|report| U
+  end
+  classDef llm fill:#111418,stroke:#94a3b8,stroke-width:2px,color:#ffffff
+  classDef tools fill:#06172a,stroke:#0ea5e9,stroke-width:2px,color:#f1f5f9
+  classDef obs fill:#1f1405,stroke:#f59e0b,stroke-width:2px,color:#f1f5f9
+  classDef user fill:#0b0b0f,stroke:#64748b,stroke-width:2px,color:#ffffff
+  class L llm
+  class T tools
+  class Ob obs
+  class U user
+  linkStyle 2,3 stroke:#f59e0b,stroke-width:2px
+  linkStyle 4 stroke:#0ea5e9,stroke-width:2px
+  style Frame fill:#000000,stroke:#000000
+  style A fill:#030a09,stroke:#14b8a6,stroke-width:3px,stroke-dasharray:8 6,color:#14b8a6
+```
+
+************************************************************
+
 ### Skills – know-how on demand
 
 A **skill** is a package of know-how that the agent loads only when a task needs it: instructions, rules, examples. Example: the free LiaScript skills teach an agent how to write a quiz, a survey or a design for a course page.
+
+In the picture: the skill gives the LLM its know-how.
+
+```mermaid @mermaid
+%%{init: {"theme": "dark"}}%%
+flowchart LR
+  subgraph Frame [" "]
+    subgraph A ["AI agent"]
+      S(Skill) --> L("<b>LLM</b>")
+      L --> T(Tools) --> Ob(Observe) --> L
+    end
+    U("👤 You")
+    U -->|prompt| L
+    L -->|report| U
+  end
+  classDef skill fill:#071a18,stroke:#14b8a6,stroke-width:2px,color:#f1f5f9
+  classDef llm fill:#111418,stroke:#94a3b8,stroke-width:2px,color:#ffffff
+  classDef tools fill:#06172a,stroke:#0ea5e9,stroke-width:2px,color:#f1f5f9
+  classDef obs fill:#1f1405,stroke:#f59e0b,stroke-width:2px,color:#f1f5f9
+  classDef user fill:#0b0b0f,stroke:#64748b,stroke-width:2px,color:#ffffff
+  class S skill
+  class L llm
+  class T tools
+  class Ob obs
+  class U user
+  linkStyle 3,4 stroke:#f59e0b,stroke-width:2px
+  linkStyle 5 stroke:#0ea5e9,stroke-width:2px
+  style Frame fill:#000000,stroke:#000000
+  style A fill:#030a09,stroke:#14b8a6,stroke-width:3px,stroke-dasharray:8 6,color:#14b8a6
+```
 
 ``` text
 liascript-syntax/
@@ -242,7 +341,46 @@ liascript-syntax/
 
 ### Workflows – a path with checkpoints
 
-A **workflow** is a repeatable sequence of steps. In the LiaAgent workflow, after each step you see the result, and the next one starts only after your yes – the path we walk together in the next block:
+A **workflow** is a repeatable sequence of steps: plan, create, test, improve. The agent works inside it; you review its report and decide – your feedback steers the next step:
+
+```mermaid @mermaid
+%%{init: {"theme": "dark"}}%%
+flowchart TB
+  subgraph Frame [" "]
+    subgraph W ["Workflow"]
+      direction LR
+      Pl(Plan) --> C(Create) --> Te(Test) --> Im(Improve)
+    end
+    subgraph A ["AI agent"]
+      S(Skill) --> L("<b>LLM</b>")
+      L --> T(Tools) --> Ob(Observe) --> L
+    end
+    U("👤 You<br>review · decide")
+  end
+  W --> A
+  L -->|report| U
+  U -->|feedback| A
+  classDef wf fill:#1a1430,stroke:#8b5cf6,stroke-width:2px,color:#f1f5f9
+  classDef skill fill:#071a18,stroke:#14b8a6,stroke-width:2px,color:#f1f5f9
+  classDef llm fill:#111418,stroke:#94a3b8,stroke-width:2px,color:#ffffff
+  classDef tools fill:#06172a,stroke:#0ea5e9,stroke-width:2px,color:#f1f5f9
+  classDef obs fill:#1f1405,stroke:#f59e0b,stroke-width:2px,color:#f1f5f9
+  classDef user fill:#0b0b0f,stroke:#64748b,stroke-width:2px,color:#ffffff
+  class Pl,C,Te,Im wf
+  class S skill
+  class L llm
+  class T tools
+  class Ob obs
+  class U user
+  linkStyle 0,1,2 stroke:#8b5cf6,stroke-width:2px
+  linkStyle 6,9 stroke:#f59e0b,stroke-width:2px
+  linkStyle 8 stroke:#0ea5e9,stroke-width:2px
+  style Frame fill:#000000,stroke:#000000
+  style W fill:#0e0a1c,stroke:#8b5cf6,stroke-width:3px,color:#a78bfa
+  style A fill:#030a09,stroke:#14b8a6,stroke-width:3px,stroke-dasharray:8 6,color:#14b8a6
+```
+
+In the LiaAgent workflow, after each step you see the result, and the next one starts only after your yes – the path we walk together in the next block:
 
 ```mermaid @mermaid
 flowchart TD
@@ -277,6 +415,50 @@ Everything lands in one file, `journal.md`: your plan, with a button for the nex
 ### MCP – a plug for the agent
 
 **MCP** (Model Context Protocol) is an open standard plug that connects an agent to another program. Example: the LiaScript tools you just installed plug the agent into the preview in your browser – the agent can show you a page and talk to you in the chat beside it. You'll see it in the next block.
+
+In the picture: MCP plugs other programs into the agent's tools.
+
+```mermaid @mermaid
+%%{init: {"theme": "dark"}}%%
+flowchart TB
+  subgraph Frame [" "]
+    subgraph W ["Workflow"]
+      direction LR
+      Pl(Plan) --> C(Create) --> Te(Test) --> Im(Improve)
+    end
+    subgraph A ["AI agent"]
+      S(Skill) --> L("<b>LLM</b>")
+      L --> T(Tools) --> Ob(Observe) --> L
+    end
+    U("👤 You<br>review · decide")
+    M(MCP) --- X("Preview, other programs")
+  end
+  W --> A
+  L -->|report| U
+  U -->|feedback| A
+  T --- M
+  classDef wf fill:#1a1430,stroke:#8b5cf6,stroke-width:2px,color:#f1f5f9
+  classDef skill fill:#071a18,stroke:#14b8a6,stroke-width:2px,color:#f1f5f9
+  classDef llm fill:#111418,stroke:#94a3b8,stroke-width:2px,color:#ffffff
+  classDef tools fill:#06172a,stroke:#0ea5e9,stroke-width:2px,color:#f1f5f9
+  classDef obs fill:#1f1405,stroke:#f59e0b,stroke-width:2px,color:#f1f5f9
+  classDef user fill:#0b0b0f,stroke:#64748b,stroke-width:2px,color:#ffffff
+  classDef mcp fill:#06172a,stroke:#22d3ee,stroke-width:2px,color:#f1f5f9
+  class Pl,C,Te,Im wf
+  class S skill
+  class L llm
+  class T tools
+  class Ob obs
+  class U user
+  class M,X mcp
+  linkStyle 0,1,2 stroke:#8b5cf6,stroke-width:2px
+  linkStyle 6,10 stroke:#f59e0b,stroke-width:2px
+  linkStyle 9 stroke:#0ea5e9,stroke-width:2px
+  linkStyle 7,11 stroke:#22d3ee,stroke-width:2px
+  style Frame fill:#000000,stroke:#000000
+  style W fill:#0e0a1c,stroke:#8b5cf6,stroke-width:3px,color:#a78bfa
+  style A fill:#030a09,stroke:#14b8a6,stroke-width:3px,stroke-dasharray:8 6,color:#14b8a6
+```
 
 <small>Read more: [Model Context Protocol – Wikipedia](https://en.wikipedia.org/wiki/Model_Context_Protocol)</small>
 
