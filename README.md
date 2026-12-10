@@ -1,7 +1,7 @@
 <!--
 author:   André Dietrich
 email:    LiaScript@web.de
-version:  0.1.0
+version:  1.0.0
 language: en
 narrator: UK English Male
 
@@ -29,7 +29,18 @@ Hi, I'm André Dietrich. I develop LiaScript and the tools you will use today. H
 
 > **Can't open the page?** Watch your neighbour's screen for now – you can catch up while we install in the next block.
 
-<!--- To do: the link and the QR code of the published page go here, once the page is published. --->
+
+    {{1}}
+GitHub: https://github.com/LiaPlayground/SLUB-2026
+
+    {{2}}
+[qr-code](https://github.com/LiaPlayground/SLUB-2026 "Project on GitHub: https://github.com/LiaPlayground/SLUB-2026")
+
+    {{3}}
+Editor: https://liascript.github.io/LiveEditor/?/show/file/https://raw.githubusercontent.com/LiaPlayground/SLUB-2026/refs/heads/main/README.md
+
+    {{4}}
+yopad: https://yopad.eu/p/slub26
 
 ### Questions to you
 
